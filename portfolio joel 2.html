@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joel Portfolio | AI, Robotics & Video</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* DESIGN SYSTEM - LIGHT MODE (DEFAULT) */
+    :root {
+      --bg-color: #f4f4f2;          
+      --text-color: #111115;        
+      --text-muted: #707075;        
+      
+      --eclipse-gradient: linear-gradient(135deg, #d45239, #e57c35); 
+      --accent-glow: rgba(212, 82, 57, 0.08); 
+      --card-bg: #ffffff;           
+      --card-border: rgba(212, 82, 57, 0.12);
+      
+      --btn-bg: #111115;            
+      --btn-color: #ffffff;
+      --side-mask-bg: linear-gradient(to right, #f4f4f2 40%, rgba(244, 244, 242, 0.8) 70%, transparent);
+      --side-mask-right: linear-gradient(to left, #f4f4f2 40%, rgba(244, 244, 242, 0.8) 70%, transparent);
+      --card-shadow: 0 30px 60px rgba(0, 0, 0, 0.04);
+
+      /* Knop-titel specifieke kleuren voor Light mode (Oranje letters met oranje rand) */
+      --title-btn-bg: rgba(212, 82, 57, 0.03);
+      --title-btn-color: #d45239;
+      --title-btn-border: #d45239;
+    }
+
+    /* DESIGN SYSTEM - DARK MODE VALUES FROM SCREENSHOT */
+    [data-theme="dark"] {
+      --bg-color: #0d0606;          
+      --text-color: #f4f2f2;        
+      --text-muted: #968c8c;        
+      
+      --accent-glow: rgba(212, 82, 57, 0.25); 
+      --card-bg: #140807;           
+      --card-border: rgba(212, 82, 57, 0.2);
+      
+      --btn-bg: #ffffff;            
+      --btn-color: #0d0606;
+      --side-mask-bg: linear-gradient(to right, #0d0606 40%, rgba(13, 6, 6, 0.8) 70%, transparent);
+      --side-mask-right: linear-gradient(to left, #0d0606 40%, rgba(13, 6, 6, 0.8) 70%, transparent);
+      --card-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+
+      /* Knop-titel krijgt de gewenste oranje koperkleur invulling in Dark mode */
+      --title-btn-bg: var(--eclipse-gradient);
+      --title-btn-color: #ffffff;
+      --title-btn-border: transparent;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg-color);
+      color: var(--text-color);
+      overflow-x: hidden;
+      transition: background 0.5s ease, color 0.5s ease;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(244, 244, 242, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      border-bottom: 1px solid var(--card-border);
+      transition: background 0.5s ease, border-color 0.5s ease;
+    }
+    
+    [data-theme="dark"] header {
+      background: rgba(13, 6, 6, 0.85);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 6rem;
+      max-width: 1450px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--text-color);
+    }
+    
+    .logo span {
+      background: var(--eclipse-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    ul {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+    }
+
+    a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    a:hover {
+      color: #d45239;
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--text-muted);
+      color: var(--text-color);
+      padding: 0.6rem 1.2rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: #e57c35;
+      background: rgba(212, 82, 57, 0.05);
+    }
+
+    main {
+      max-width: 1450px;
+      margin: 0 auto;
+    }
+
+    /* 1. HERO / ABOUT SECTION */
+    .about {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: calc(100vh - 100px); 
+      padding: 4rem 6rem;
+      gap: 5rem;
+    }
+
+    .about-text {
+      flex: 1;
+      max-width: 650px;
+    }
+
+    .small-text {
+      background: var(--eclipse-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 3px;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+
+    .about-text h2 {
+      font-size: 3.5rem;
+      line-height: 1.2;
+      margin-bottom: 2rem;
+      letter-spacing: -1px;
+    }
+
+    .about-text p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      color: var(--text-muted);
+    }
+
+    .about-text .cta-btn {
+      padding: 1.1rem 2.8rem;
+      border: none;
+      border-radius: 50px;
+      background: var(--eclipse-gradient);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 10px 25px rgba(212, 82, 57, 0.15);
+    }
+
+    .about-text .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 35px rgba(212, 82, 57, 0.25);
+    }
+
+    .about-card {
+      width: 420px;                 
+      background: var(--card-bg);          
+      padding: 4rem 3rem;           
+      border-radius: 40px;          
+      text-align: center;
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow), 0 0 40px var(--accent-glow);
+      flex-shrink: 0;
+      transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, background 0.5s ease;
+    }
+
+    .about-card:hover {
+      transform: translateY(-5px);
+      border-color: #e57c35;
+    }
+
+    .circle {
+      width: 140px;                 
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(212, 82, 57, 0.03);
+      border: 2px solid #e57c35;     
+      box-shadow: 0 0 25px var(--accent-glow);
+      margin: 0 auto 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .circle i {
+      font-size: 3.5rem;
+      background: var(--eclipse-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .about-card h3 {
+      font-size: 2.2rem;              
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.5px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .skill-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      padding: 1rem 0.5rem;
+      border-radius: 16px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    [data-theme="dark"] .skill-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .skill-item i {
+      font-size: 1.8rem;
+      margin-bottom: 0.4rem;
+      transition: transform 0.3s ease;
+    }
+
+    .skill-item span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .skill-item:hover {
+      background: var(--card-bg);
+      border-color: rgba(212, 82, 57, 0.3);
+      transform: scale(1.08);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    }
+    
+    .skill-item:hover i {
+      transform: translateY(-2px);
+    }
+
+    .skill-base44 i  { color: #d45239; } 
+    .skill-chatgpt i { color: #10a37f; } 
+    .skill-figma i   { color: #f24e1e; } 
+    .skill-python i  { color: #3776ab; } 
+    .skill-robotics i{ color: #e57c35; } 
+    .skill-editing i { color: #9c27b0; } 
+    .skill-html i    { color: #e34f26; } 
+    .skill-css i     { color: #1572b6; } 
+
+    /* 2. FEATURED PROJECTS SECTION */
+    .featured-work {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center; 
+      padding: 8rem 0;
+    }
+
+    /* DE NIEUWE TITEL BUTTON-BADGE MET VERBETERDE LIGHT/DARK BORDERS */
+    .featured-title {
+      display: inline-block;
+      text-align: center;
+      font-size: 2.2rem;       
+      font-weight: 600;
+      padding: 1rem 3rem;
+      border-radius: 50px;
+      margin-bottom: 2rem;
+      background: var(--title-btn-bg);
+      color: var(--title-btn-color);
+      border: 2px solid var(--title-btn-border);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+      transition: all 0.5s ease;
+    }
+
+    [data-theme="dark"] .featured-title {
+      box-shadow: 0 15px 35px var(--accent-glow);
+    }
+
+    .carousel-container {
+      position: relative;
+      width: 100%;
+      height: 580px; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .featured-wrapper {
+      width: 100%;
+      height: 100%;
+      overflow: hidden; 
+      position: relative;
+    }
+
+    .featured-container {
+      display: flex;
+      align-items: center;
+      gap: 4.5rem; 
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .featured-card {
+      width: 320px;   
+      height: 480px;  
+      border-radius: 45px; 
+      overflow: hidden;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      position: relative;
+      flex-shrink: 0;
+      transform: scale(0.88);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease, border-color 0.6s ease, background 0.5s ease;
+      cursor: pointer;
+    }
+
+    .featured-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(92%) contrast(95%);
+      transition: filter 0.6s ease;
+      pointer-events: none; 
+    }
+
+    [data-theme="dark"] .featured-card img {
+      filter: brightness(75%) contrast(95%) grayscale(15%);
+    }
+
+    .featured-card.in-focus {
+      transform: scale(1.1) translateY(-15px); 
+      border-color: #e57c35;
+      box-shadow: var(--card-shadow), 0 0 40px var(--accent-glow);
+      z-index: 5;
+    }
+
+    .featured-card.in-focus img {
+      filter: brightness(100%) contrast(100%) grayscale(0%);
+    }
+
+    .side-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 25%; 
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      pointer-events: none; 
+      transition: background 0.5s ease;
+    }
+
+    .side-panel.left {
+      left: 0;
+      background: var(--side-mask-bg);
+      justify-content: flex-end;
+      padding-right: 5rem;
+    }
+
+    .side-panel.right {
+      right: 0;
+      background: var(--side-mask-right);
+      justify-content: flex-start;
+      padding-left: 5rem;
+    }
+
+    .nav-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--btn-bg);
+      border: none;
+      color: var(--btn-color);
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto; 
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s, color 0.2s;
+      user-select: none;
+    }
+
+    .nav-btn:hover {
+      background: var(--eclipse-gradient);
+      color: #ffffff;
+      transform: scale(1.08);
+      box-shadow: 0 10px 30px var(--accent-glow);
+    }
+
+    .nav-btn:active {
+      transform: scale(0.94);
+    }
+
+    .nav-btn.prev { padding-right: 4px; }
+    .nav-btn.next { padding-left: 4px; }
+
+    .project-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 3rem 2rem 2rem 2rem;
+      color: white;
+      background: linear-gradient(to top, rgba(17, 17, 21, 0.95) 50%, rgba(17, 17, 21, 0.4) 80%, transparent 100%);
+      transform: translateY(50px);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .featured-card.in-focus .project-info {
+      transform: translateY(0);
+    }
+
+    .project-info h3 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+    }
+
+    .project-info p {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #cccccc;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .featured-card.in-focus .project-info p {
+      opacity: 0.95;
+      color: #dfdfdf;
+      transition-delay: 0.1s;
+    }
+
+    .view-projects-container {
+      width: 100%;
+      max-width: 1450px;
+      text-align: right;
+      padding: 0 6rem;
+      margin-top: 1rem;
+    }
+
+    .view-projects {
+      display: inline-block;
+      font-size: 1.5rem;
+      text-decoration: none;
+      background: var(--eclipse-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      border-bottom: 2px solid #d45239;
+      padding-bottom: 5px;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .view-projects:hover {
+      opacity: 0.8;
+      transform: translateX(5px); 
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 1140px) {
+      .about { flex-direction: column-reverse; text-align: center; gap: 4rem; padding-top: 6rem; }
+      .about-card { width: 100%; max-width: 460px; }
+    }
+
+    @media (max-width: 1024px) {
+      nav, .view-projects-container, .about { padding-left: 2rem; padding-right: 2rem; }
+      .about-text h2 { font-size: 2.8rem; }
+      .side-panel { width: 18%; }
+      .side-panel.left { padding-right: 1rem; }
+      .side-panel.right { padding-left: 1rem; }
+    }
+
+    @media (max-width: 768px) {
+      nav { flex-direction: column; gap: 1.5rem; padding: 2rem; }
+      .nav-right { flex-direction: column; gap: 1rem; }
+      ul { gap: 2rem; }
+      .featured-title { font-size: 1.8rem; padding: 0.8rem 2rem; }
+      .side-panel { display: none; } 
+      .carousel-container { height: auto; }
+      .featured-wrapper { overflow-x: auto; scroll-snap-type: x mandatory; padding: 2rem 0;}
+      .featured-container { position: static; transform: none !important; padding-inline: calc(50vw - 125px); gap: 2rem; }
+      .featured-card { width: 240px; height: 360px; scroll-snap-align: center; }
+      .view-projects-container { text-align: center; }
+      .project-info { transform: translateY(0); }
+      .project-info p { opacity: 0.9; }
+      .skills-grid { gap: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <nav>
+      <h1 class="logo">Joel<span>.</span></h1>
+      <div class="nav-right">
+        <ul>
+          <li><a href="#about">Home</a></li>
+          <li><a href="#projects">Projects</a></li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fa-solid fa-moon"></i> <span>Dark Mode</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    
+    <!-- 1. HERO / ABOUT SECTION -->
+    <section id="about" class="about">
+      <div class="about-text">
+        <p class="small-text">AI, ROBOTICS & VIDEO DEVELOPER</p>
+        <h2>Building modern intelligent systems with creativity.</h2>
+        <p>I design and build clean, functional digital intelligence combined with autonomous logic and creative post-production workflows.</p>
+        <button class="cta-btn" onclick="document.getElementById('projects').scrollIntoView();">View Projects</button>
+      </div>
+
+      <!-- THE ENLARGED PROFILE CARD -->
+      <div class="about-card">
+        <div class="circle"><i class="fa-solid fa-robot"></i></div>
+        <h3>Joel</h3>
+        
+        <!-- DE VISUELE SKILLS GRID -->
+        <div class="skills-grid">
+          <div class="skill-item skill-base44" title="Base44 System Integration">
+            <i class="fa-solid fa-microchip"></i>
+            <span>Base44</span>
+          </div>
+          <div class="skill-item skill-chatgpt" title="ChatGPT & LLM APIs">
+            <i class="fa-solid fa-brain"></i>
+            <span>ChatGPT</span>
+          </div>
+          <div class="skill-item skill-figma" title="Figma Product Design">
+            <i class="fa-brands fa-figma"></i>
+            <span>Figma</span>
+          </div>
+          <div class="skill-item skill-python" title="Python & Automation">
+            <i class="fa-brands fa-python"></i>
+            <span>Python</span>
+          </div>
+          <div class="skill-item skill-robotics" title="Robot Kinematics">
+            <i class="fa-solid fa-gears"></i>
+            <span>Robotics</span>
+          </div>
+          <div class="skill-item skill-editing" title="Video Editing & Effects">
+            <i class="fa-solid fa-video"></i>
+            <span>Editing</span>
+          </div>
+          <div class="skill-item skill-html" title="HTML5 Layouts">
+            <i class="fa-brands fa-html5"></i>
+            <span>HTML</span>
+          </div>
+          <div class="skill-item skill-css" title="CSS3 Architecture">
+            <i class="fa-brands fa-css3-alt"></i>
+            <span>CSS</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. FEATURED PROJECTS SECTION -->
+    <section id="projects" class="featured-work">
+      <!-- DE COMPONENT TITEL BADGE -->
+      <div class="featured-title">Featured projects</div>
+
+      <div class="carousel-container">
+        
+        <!-- LINKER ZIJPANEL -->
+        <div class="side-panel left">
+          <button class="nav-btn prev" id="prevBtn">&#9664;</button>
+        </div>
+
+        <!-- RECHTER ZIJPANEL -->
+        <div class="side-panel right">
+          <button class="nav-btn next" id="nextBtn">&#9654;</button>
+        </div>
+
+        <!-- CAROUSEL WRAPPER -->
+        <div class="featured-wrapper" id="scrollWrapper">
+          <div class="featured-container" id="cardContainer">
+            
+            <!-- CARD 1 -->
+            <div class="featured-card">
+              <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=1200&auto=format&fit=crop" alt="Base44 Robotics">
+              <div class="project-info">
+                <h3>Base44 Robot</h3>
+                <p>Autonomous hardware positioning & sensor integration.</p>
+              </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="featured-card">
+              <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop" alt="AI Mobile Apps">
+              <div class="project-info">
+                <h3>AI Mobile Apps</h3>
+                <p>Intelligent machine learning iOS & Android experiences.</p>
+              </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="featured-card">
+              <img src="https://images.unsplash.com/photo-1677442136019-21780efad99a?q=80&w=1200&auto=format&fit=crop" alt="ChatGPT Integration">
+              <div class="project-info">
+                <h3>ChatGPT Agent</h3>
+                <p>Custom large language model pipelines for software automation.</p>
+              </div>
+            </div>
+
+            <!-- CARD 4 -->
+            <div class="featured-card">
+              <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop" alt="Figma UI/UX Systems">
+              <div class="project-info">
+                <h3>UI/UX Systems</h3>
+                <p>Advanced interactive neural layout architectures built in Figma.</p>
+              </div>
+            </div>
+
+            <!-- CARD 5 -->
+            <div class="featured-card">
+              <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1200&auto=format&fit=crop" alt="Cinematic Video Editing">
+              <div class="project-info">
+                <h3>Cinematic Editing</h3>
+                <p>High-end post-production, color grading, and tech video montages.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="view-projects-container">
+        <a href="#" class="view-projects">View all projects &rarr;</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const container = document.getElementById("cardContainer");
+    const cards = document.querySelectorAll(".featured-card");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const themeToggle = document.getElementById("themeToggle");
+    const toggleIcon = themeToggle.querySelector("i");
+    const toggleText = themeToggle.querySelector("span");
+
+    let activeIndex = 2; 
+
+    themeToggle.addEventListener("click", () => {
+      const currentTheme = document.documentElement.getAttribute("data-theme");
+      if (currentTheme === "dark") {
+        document.documentElement.removeAttribute("data-theme");
+        toggleIcon.className = "fa-solid fa-moon";
+        toggleText.innerText = "Dark Mode";
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        toggleIcon.className = "fa-solid fa-sun";
+        toggleText.innerText = "Light Mode";
+      }
+      setTimeout(updateCarousel, 50); 
+    });
+
+    function getStepSize() {
+      const cardWidth = 320; 
+      const gap = 72;        
+      return cardWidth + gap;
+    }
+
+    function updateCarousel() {
+      if (window.innerWidth > 768) {
+        const step = getStepSize();
+        const offset = - (activeIndex * step) - (320 / 2);
+        container.style.transform = `translate(${offset}px, -50%)`;
+
+        cards.forEach((card, index) => {
+          if (index === activeIndex) {
+            card.classList.add("in-focus");
+          } else {
+            card.classList.remove("in-focus");
+          }
+        });
+      }
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (activeIndex > 0) {
+        activeIndex--;
+        updateCarousel();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (activeIndex < cards.length - 1) {
+        activeIndex++;
+        updateCarousel();
+      }
+    });
+
+    cards.forEach((card, index) => {
+      card.addEventListener("click", () => {
+        if (window.innerWidth > 768) {
+          activeIndex = index;
+          updateCarousel();
+        }
+      });
+    });
+
+    window.addEventListener("load", () => {
+      if (window.innerWidth > 768) {
+        setTimeout(updateCarousel, 50);
+      } else {
+        cards[activeIndex].classList.add("in-focus");
+      }
+    });
+
+    const wrapper = document.getElementById("scrollWrapper");
+    wrapper.addEventListener("scroll", () => {
+      if (window.innerWidth <= 768) {
+        const wrapperCenter = wrapper.scrollLeft + (wrapper.clientWidth / 2);
+        cards.forEach((card) => {
+          const cardCenter = card.offsetLeft + (card.clientWidth / 2);
+          if (Math.abs(wrapperCenter - cardCenter) < 150) {
+            card.classList.add("in-focus");
+          } else {
+            card.classList.remove("in-focus");
+          }
+        });
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) {
+        updateCarousel();
+      } else {
+        container.style.transform = "none";
+      }
+    });
+  </script>
+</body>
+</html>
